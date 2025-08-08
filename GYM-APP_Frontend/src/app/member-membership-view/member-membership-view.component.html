@@ -1,0 +1,25 @@
+<div class="membership-container">
+    <h2>Your Memberships</h2>
+    <div *ngIf="memberships.length > 0; else noMemberships" class="membership-cards">
+      <div class="membership-card" *ngFor="let membership of memberships">
+        <h3 class="membership-title">Package Name: {{ membership.gymPackage.name }}</h3>
+        <p class="membership-price">Price: ₹ {{ membership.gymPackage.price }}</p>
+        <p class="membership-duration">Duration: {{ membership.gymPackage.durationInDays }} days</p>
+        <p>Start Date: {{ membership.startDate | date }}</p>
+        <p>End Date: {{ membership.endDate | date }}</p>
+        <p>
+          Status:
+          <span [ngClass]="{
+            'active-status': membership.status === 'ACTIVE',
+            'expired-status': membership.status === 'EXPIRED'
+          }">
+            {{ membership.status }}
+          </span>
+        </p>
+      </div>
+    </div>
+    <ng-template #noMemberships>
+      <p>You have no active memberships.</p>
+    </ng-template>
+  </div>
+  

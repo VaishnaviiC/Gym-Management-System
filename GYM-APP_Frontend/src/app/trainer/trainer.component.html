@@ -1,0 +1,79 @@
+
+
+<div class="container mt-5 ">
+  <h3 class="text-center mb-4 fw-bold text-white">Manage Trainers</h3>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle text-center shadow-sm">
+      <thead class="table-primary">
+        <tr>
+          <th>User ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Specialization</th>
+          <th>Experience</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let trainer of trainers">
+          <td>{{ trainer.userId }}</td>
+          <td>{{ trainer.name }}</td>
+          <td>{{ trainer.email }}</td>
+          <td>
+            <input [(ngModel)]="trainer.specialization" class="form-control form-control-sm text-center" />
+          </td>
+          <td>
+            <input [(ngModel)]="trainer.experience" type="number" class="form-control form-control-sm text-center" />
+          </td>
+          <td>{{ trainer.age }}</td>
+          <td>{{ trainer.gender }}</td>
+          <td>{{ trainer.phoneNumber }}</td>
+          <td>
+              <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-success btn-sm" (click)="openConfirmModal('update', trainer)">
+                <i class="bi bi-save"></i> Update
+              </button>
+              <button class="btn btn-danger btn-sm" (click)="openConfirmModal('delete', trainer)">
+                <i class="bi bi-trash"></i> Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmModalLabel">
+          {{ confirmAction === 'update' ? 'Confirm Update' : 'Confirm Delete' }}
+        </h5>
+        <button type="button"  class="btn-close" aria-label="Close" (click)="closeConfirmModal()" style="background-color: red;"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to {{ confirmAction }} this trainer?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeConfirmModal()">Cancel</button>
+        <button type="button"
+                class="btn"
+                [ngClass]="confirmAction === 'update' ? 'btn-success' : 'btn-danger'"
+                (click)="confirmAction === 'update' ? confirmUpdate() : confirmDelete()">
+          {{ confirmAction === 'update' ? 'Update' : 'Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+

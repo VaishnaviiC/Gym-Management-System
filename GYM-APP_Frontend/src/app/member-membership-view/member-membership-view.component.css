@@ -1,0 +1,64 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("../assets/ManagetrainerBG.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  
+  .membership-container {
+    padding-top: 120px;
+    text-align: center;
+    color: white;
+  }
+  
+  .membership-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+  }
+  
+  .membership-card {
+    width: 250px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid transparent;
+    backdrop-filter: blur(6px);
+  }
+  
+  .membership-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    border-color: #00bcd4;
+  }
+  
+  .membership-title {
+    color: #00e5ff;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  .membership-price,
+  .membership-duration {
+    color: #ffffff;
+    margin: 5px 0;
+  }
+  
+  .active-status {
+    color: #00ff00;
+    font-weight: bold;
+  }
+  
+  .expired-status {
+    color: #ff4d4d;
+    font-weight: bold;
+  }
+  

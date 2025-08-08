@@ -1,0 +1,17 @@
+<div class="package-container">
+  
+
+  <div *ngIf="packages.length === 0">
+    <p>No packages available at the moment.</p>
+  </div>
+
+  <div *ngFor="let pkg of packages" class="package-card">
+    <h3>{{ pkg.name }}</h3>
+    <p><strong>Duration:</strong> {{ pkg.durationInDays }} days</p>
+    <p><strong>Price:</strong> ₹{{ pkg.price }}</p>
+
+    <button class="enroll-btn" (click)="enrollAndPay(pkg.packageId, pkg.price)">
+      Enroll & Pay
+    </button>
+  </div>
+</div>

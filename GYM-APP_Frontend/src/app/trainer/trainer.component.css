@@ -1,0 +1,91 @@
+
+
+.table th, .table td {
+  vertical-align: middle;
+}
+
+input.form-control-sm {
+  font-size: 13px;
+  padding: 4px 6px;
+}
+
+
+.container {
+  padding: 100px;
+   background-image: url("../assets/ManagetrainerBG.jpeg");
+    background-size: cover;
+    background-position: center;
+    max-width: 100%;
+    height: 100vh; /* Full viewport height */
+}
+
+h2 {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Table Styling */
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+  text-align: center;
+  padding: 10px;
+}
+
+.table th {
+  background-color: #343a40;
+  /* background-color: white; */
+  color: #fff;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+
+input.form-control-sm {
+  padding: 4px 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+
+.btn-sm {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+} 
+
+.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.btn-primary:hover,
+.btn-danger:hover {
+  opacity: 0.9;
+}
+
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+
+.me-1 {
+  margin-right: 5px;
+}
+
+
+

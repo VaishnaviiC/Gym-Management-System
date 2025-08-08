@@ -1,0 +1,14 @@
+<div class="trainer-view-container">
+  <h2>Your Trainer</h2>
+  <div *ngIf="trainers.length > 0; else noTrainer">
+    <div *ngFor="let trainer of trainers" class="trainer-card">
+      <p><strong>Name:</strong> {{ trainer.name }}</p>
+      <p><strong>Email:</strong> {{ trainer.email }}</p>
+      <p><strong>Specialization:</strong> {{ trainer.specialization }}</p>
+      <p><strong>Experience:</strong> {{ trainer.experience }} years</p>
+    </div>
+  </div>
+  <ng-template #noTrainer>
+    <p class="no-trainer-msg">No trainer assigned.</p>
+  </ng-template>
+</div>

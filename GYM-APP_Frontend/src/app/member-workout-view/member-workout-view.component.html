@@ -1,0 +1,29 @@
+<div class="dashboard-container" *ngIf="workout">
+    <div class="card">
+      <h2>🏋️‍♂️ Workout Plan</h2>
+      <p><strong>Goal:</strong> {{ workout.primaryGoal }}</p>
+      <p><strong>Target Weight:</strong> {{ workout.targetWeight }} kg</p>
+      <p><strong>Duration:</strong> {{ workout.startDate }} → {{ workout.endDate }}</p>
+      <p><strong>Frequency:</strong> {{ workout.workoutFrequency }}</p>
+      <p><strong>Session Duration:</strong> {{ workout.durationPerSession }}</p>
+    </div>
+  
+    <div class="card">
+      <h3>📅 Exercise Routine</h3>
+      <ul>
+        <li *ngFor="let day of getKeys(workout.exerciseRoutine)">
+          <strong>{{ day }}:</strong> {{ workout.exerciseRoutine[day] }}
+        </li>
+      </ul>
+    </div>
+  
+    <div class="card">
+      <h3>🍽️ Meal Plan</h3>
+      <ul>
+        <li *ngFor="let day of getKeys(workout.mealPlan)">
+          <strong>{{ day }}:</strong> {{ workout.mealPlan[day] }}
+        </li>
+      </ul>
+    </div>
+  </div>
+  

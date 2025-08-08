@@ -1,0 +1,169 @@
+/* app.component.css */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #faf7ec; /* Change to a light grey background color */
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(45deg, rgba(217, 239, 22, 0.7), rgba(222, 216, 223, 0.9)), linear-gradient(90deg, rgba(51, 136, 140, 0.3), rgba(87, 240, 240, 0.1));
+    background-size: 400% 400%; /* Increase background size for animation */
+    animation: flowBackground 30s ease infinite; /* Apply animation */
+    overflow: hidden;
+}
+
+/* Define keyframes for the animation */
+@keyframes flowBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Navbar Styles */
+.navbar {
+    background-color: #953c162c; /* Change to a blue background color */
+    padding: 10px 20px;
+}
+
+.navbar-brand {
+    margin-right: auto; /* Push the logo to the left */
+    font-size: 24px; /* Increase font size for Employee Management System */
+    font-weight: bold; /* Make the text bold */
+    color: #f4f9ea; /* White text color */
+}
+
+.navbar-nav {
+    margin-left: auto; /* Align navbar items to the right */
+}
+
+.navbar-nav .nav-item {
+    margin-right: 10px; /* Reduce space between navbar items */
+}
+
+.navbar-nav .nav-item .nav-link {
+    color: #ffffff; /* White text color for links */
+    font-size: 16px;
+    padding: 5px 10px; /* Reduce padding */
+}
+
+.navbar-nav .nav-item .nav-link:hover {
+    background: rgba(255, 255, 255, 0.18); /* Glass effect on hover */
+    color: #00e5ff;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.navbar-nav .nav-item .nav-link i {
+    margin-right: 5px; /* Space between icon and text */
+}
+
+.navbar-toggler {
+    border: none; /* Remove border from the toggler */
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,..."); /* Default icon for toggler */
+}
+
+/* Optional Custom Styles for Specific Icons */
+.fa-box, .fa-cart-shopping, .fa-house, .fa-user-lock {
+    font-size: 18px; /* Adjust icon size */
+}
+
+/* Profile Dropdown Styles */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown > a {
+  cursor: pointer;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.dropdown > a:hover {
+  background: rgba(0,0,0,0.08);
+  color: #00e5ff;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  left: auto;
+  background: rgba(30, 30, 30, 0.97);
+  min-width: 200px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  z-index: 2000;
+  margin-top: 8px;
+  padding: 0;
+  overflow: hidden;
+  text-align: right;
+}
+
+.dropdown.open .dropdown-content,
+.dropdown-content[style*="display: block"] {
+  display: block;
+}
+
+.dropdown-content li {
+  list-style: none;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.dropdown-content li:last-child {
+  border-bottom: none;
+}
+
+.dropdown-content a {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  padding: 12px 18px;
+  text-decoration: none;
+  font-size: 15px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-content a:hover {
+  background: #00e5ff;
+  color: #222;
+}
+
+.dropdown-content i {
+  margin-right: 10px;
+  font-size: 16px;
+}
+
+/* Responsive: make dropdown full width on mobile */
+@media (max-width: 767.98px) {
+  .dropdown-content {
+    left: 0;
+    right: 0;
+    min-width: unset;
+    width: 100vw;
+    border-radius: 0 0 10px 10px;
+  }
+}
+
+/* Responsive Styles */
+@media (max-width: 767.98px) {
+    .navbar-nav .nav-item .nav-link {
+        font-size: 14px; /* Smaller text size on mobile */
+        padding: 5px 10px; /* Reduce padding on mobile */
+    }
+}

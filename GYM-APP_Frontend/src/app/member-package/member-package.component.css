@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #0a0a0a;
+  color: white;
+  padding: 15px;
+  z-index: 1000;
+  text-align: center;
+}
+
+.main-content {
+  padding-top: 120px; 
+}
+
+.package-container {
+  margin-top: 100px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.package-card {
+  width: 250px;
+  background: rgba(20, 20, 20, 0.18); 
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid rgba(255,255,255,0.13);
+  backdrop-filter: blur(10px); 
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+}
+
+.package-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  border-color: #00bcd4;
+}
+
+.package-title {
+  color: #00e5ff;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.package-price,
+.package-duration {
+  color: #ffffff;
+  margin: 5px 0;
+}
+
+.enroll-btn {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #00b339;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.enroll-btn:hover {
+  background-color: #01360d;
+}

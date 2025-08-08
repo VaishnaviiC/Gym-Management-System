@@ -1,0 +1,43 @@
+<div class="container bg-card">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <h1>Login</h1>
+        <!--{{childData}}-->
+        <div *ngIf="successMessage" class="alert alert-success">
+            {{ successMessage }}
+        </div>
+        <div *ngIf="errorMessage" class="alert alert-danger">
+            {{ errorMessage }}
+        </div>
+
+        <div class="input-box">
+            <input type="text" formControlName="email" placeholder="Enter your email" required>
+            <i class='bx bx-user'></i>
+            <div *ngIf="loginForm.get('email')?.invalid && (loginForm.get('email')?.touched || loginForm.get('email')?.dirty)" class="text-danger">
+                <div *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</div>
+            </div>
+        </div>
+
+        <div class="input-box">
+            <input type="password" formControlName="password" placeholder="Enter your password" required>
+            <i class='bx bx-lock-alt'></i>
+            <div *ngIf="loginForm.get('password')?.invalid && (loginForm.get('password')?.touched || loginForm.get('password')?.dirty)" class="text-danger">
+                <div *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</div>
+                <div *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 5 characters long</div>
+            </div>
+        </div>
+
+        <!-- <div class="remember">
+            <label>
+                <input type="checkbox" formControlName="remember"> Remember me
+            </label>
+            <a href="#">Forgot password?</a>
+        </div> -->
+
+        <button class="btn" type="submit" [disabled]="loginForm.invalid">Login</button>
+
+        <div class="register">
+            <p>Don't have an account? <br>
+            <a routerLink="/register">Register</a></p>
+        </div>
+    </form>
+</div>

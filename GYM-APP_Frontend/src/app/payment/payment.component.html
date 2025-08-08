@@ -1,0 +1,34 @@
+<div class="container payment-container my-5 d-flex justify-content-center align-items-center min-vh-100">
+  <div class="payment-box p-4 rounded shadow bg-white w-100" style="max-width: 500px;">
+    <h2 class="text-center mb-4">Make a Payment</h2>
+    <form (ngSubmit)="createPayment()" #paymentForm="ngForm" autocomplete="off">
+      <div class="mb-3">
+        <label for="userId" class="form-label">User ID</label>
+        <input type="number" id="userId" class="form-control" [(ngModel)]="paymentDetails.userId" name="userId" required>
+      </div>
+      <div class="mb-3">
+        <label for="packageId" class="form-label">Package ID</label>
+        <input type="number" id="packageId" class="form-control" [(ngModel)]="paymentDetails.packageId" name="packageId" required>
+      </div>
+      <div class="mb-3">
+        <label for="amount" class="form-label">Amount (INR)</label>
+        <input type="number" id="amount" class="form-control" [(ngModel)]="paymentDetails.amount" name="amount" required min="1" readonly>
+      </div>
+      <div class="d-grid">
+        <button type="submit" class="btn btn-success btn-lg" [disabled]="paymentForm.invalid || loading">
+          {{ loading ? 'Processing...' : 'Pay Now' }}
+        </button>
+      </div>
+    </form>
+ 
+    <div *ngIf="paymentUrl" class="text-center mt-4">
+  <button class="btn btn-primary" (click)="redirectToPayment()">Proceed to Payment</button>
+</div>
+ 
+ 
+    <div *ngIf="errorMsg" class="alert alert-danger mt-3 text-center">
+      {{ errorMsg }}
+    </div>
+  </div>
+</div>
+ 

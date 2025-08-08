@@ -1,0 +1,51 @@
+
+<div class="container">
+  <h2>Add Trainers</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>User ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Age</th>
+        <th>Phone</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let trainer of paginatedTrainers">
+        <td data-label="User ID">{{ trainer.userId }}</td>
+        <td data-label="Name">{{ trainer.username }}</td>
+        <td data-label="Email">{{ trainer.email }}</td>
+        <td data-label="Gender">{{ trainer.gender }}</td>
+        <td data-label="Age">{{ trainer.age }}</td>
+        <td data-label="Phone">{{ trainer.phoneNumber }}</td>
+        <td data-label="Action">
+          <button class="btn btn-primary" (click)="openModal(trainer)">Add</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination Controls -->
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="currentPage === 1">Prev</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" [ngClass]="{ 'show': showModal }" (click)="confirmClose($event)">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <span class="close" (click)="confirmClose($event)">&times;</span>
+    <h3>Add Experience & Specialization</h3>
+    <input type="number" [(ngModel)]="trainer.experience" placeholder="Experience (years)" />
+    <input type="text" [(ngModel)]="trainer.specialization" placeholder="Specialization" />
+    <button class="btn btn-success" (click)="addTrainer()">ADD</button>
+  </div>
+</div>
+
+
+

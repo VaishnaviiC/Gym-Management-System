@@ -1,0 +1,24 @@
+<div class="row g-4">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let trainer of trainers">
+      <div class="card h-100 shadow-sm trainer-card">
+        <div class="card-body">
+          <h5 class="card-title mb-2">{{ trainer.name }}</h5>
+          <p class="card-text mb-1"><strong>Email:</strong> {{ trainer.email }}</p>
+          <p class="card-text mb-1"><strong>Specialization:</strong> {{ trainer.specialization }}</p>
+          <p class="card-text mb-1"><strong>Experience:</strong> {{ trainer.experience }} years</p>
+          <p class="card-text mb-1"><strong>Age:</strong> {{ trainer.age }}</p>
+          <p class="card-text mb-1"><strong>Gender:</strong> {{ trainer.gender }}</p>
+          <p class="card-text mb-0"><strong>Phone:</strong> {{ trainer.phoneNumber }}</p>
+        </div>
+                <button
+          class="btn btn-success mt-auto align-self-end mb-3 me-3"
+          [disabled]="selectedTrainerId"
+          (click)="selectTrainer(trainer)">
+          Select
+        </button>
+      </div>
+    </div>
+    <div *ngIf="!trainers.length" class="col-12">
+      <div class="alert alert-info text-center">No trainers found. Click "Show Trainers" to load.</div>
+    </div>
+  </div>

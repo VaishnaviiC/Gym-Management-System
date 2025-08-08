@@ -1,0 +1,32 @@
+25-06-17 16:31:27.481 INFO  c.g.w.WorkoutserviceApplication -Starting WorkoutserviceApplication using Java 22.0.1 with PID 4248 (C:\Users\VJONNAVA\Downloads\workoutservice (2)\workoutservice\target\classes started by vjonnava in C:\Users\VJONNAVA\Downloads\workoutservice (2)\workoutservice)
+25-06-17 16:31:27.484 DEBUG c.g.w.WorkoutserviceApplication -Running with Spring Boot v3.4.4, Spring v6.2.5
+25-06-17 16:31:27.484 INFO  c.g.w.WorkoutserviceApplication -No active profile set, falling back to 1 default profile: "default"
+25-06-17 16:31:30.908 INFO  com.zaxxer.hikari.HikariDataSource -HikariPool-3 - Starting...
+25-06-17 16:31:30.938 INFO  com.zaxxer.hikari.pool.HikariPool -HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3cd74512
+25-06-17 16:31:30.939 INFO  com.zaxxer.hikari.HikariDataSource -HikariPool-3 - Start completed.
+25-06-17 16:31:33.794 INFO  c.netflix.discovery.DiscoveryClient -Initializing Eureka in region us-east-1
+25-06-17 16:31:33.795 INFO  c.n.d.s.r.aws.ConfigClusterResolver -Resolving eureka endpoints via configuration
+25-06-17 16:31:33.795 INFO  c.netflix.discovery.DiscoveryClient -Disable delta property : false
+25-06-17 16:31:33.795 INFO  c.netflix.discovery.DiscoveryClient -Single vip registry refresh property : null
+25-06-17 16:31:33.795 INFO  c.netflix.discovery.DiscoveryClient -Force full registry fetch : false
+25-06-17 16:31:33.795 INFO  c.netflix.discovery.DiscoveryClient -Application is null : false
+25-06-17 16:31:33.795 INFO  c.netflix.discovery.DiscoveryClient -Registered Applications size is zero : true
+25-06-17 16:31:33.796 INFO  c.netflix.discovery.DiscoveryClient -Application version is -1: true
+25-06-17 16:31:33.796 INFO  c.netflix.discovery.DiscoveryClient -Getting all instance registry info from the eureka server
+25-06-17 16:31:33.922 INFO  c.netflix.discovery.DiscoveryClient -The response status is 200
+25-06-17 16:31:33.924 INFO  c.netflix.discovery.DiscoveryClient -Starting heartbeat executor: renew interval is: 30
+25-06-17 16:31:33.950 INFO  c.n.discovery.InstanceInfoReplicator -InstanceInfoReplicator onDemand update allowed rate per min is 4
+25-06-17 16:31:33.953 INFO  c.netflix.discovery.DiscoveryClient -Discovery Client initialized at timestamp 1750158093953 with initial instances count: 5
+25-06-17 16:31:33.960 INFO  c.netflix.discovery.DiscoveryClient -Saw local status change event StatusChangeEvent [timestamp=1750158093960, current=UP, previous=STARTING]
+25-06-17 16:31:33.960 INFO  c.netflix.discovery.DiscoveryClient -DiscoveryClient_WORKOUTSERVICE/LIN-5CG134BZMK.corp.capgemini.com:workoutservice:8083: registering service...
+25-06-17 16:31:34.060 INFO  c.netflix.discovery.DiscoveryClient -DiscoveryClient_WORKOUTSERVICE/LIN-5CG134BZMK.corp.capgemini.com:workoutservice:8083 - registration status: 204
+25-06-17 16:31:34.205 INFO  c.g.w.WorkoutserviceApplication -Started WorkoutserviceApplication in 7.011 seconds (process running for 22719.831)
+25-06-17 16:31:35.331 INFO  c.netflix.discovery.DiscoveryClient -Saw local status change event StatusChangeEvent [timestamp=1750158095331, current=DOWN, previous=UP]
+25-06-17 16:31:35.331 INFO  c.netflix.discovery.DiscoveryClient -DiscoveryClient_WORKOUTSERVICE/LIN-5CG134BZMK.corp.capgemini.com:workoutservice:8083: registering service...
+25-06-17 16:31:35.338 INFO  c.netflix.discovery.DiscoveryClient -DiscoveryClient_WORKOUTSERVICE/LIN-5CG134BZMK.corp.capgemini.com:workoutservice:8083 - registration status: 204
+25-06-17 16:31:35.347 INFO  com.zaxxer.hikari.HikariDataSource -HikariPool-3 - Shutdown initiated...
+25-06-17 16:31:35.354 INFO  com.zaxxer.hikari.HikariDataSource -HikariPool-3 - Shutdown completed.
+25-06-17 16:31:35.354 INFO  c.netflix.discovery.DiscoveryClient -Shutting down DiscoveryClient ...
+25-06-17 16:31:38.365 INFO  c.netflix.discovery.DiscoveryClient -Unregistering ...
+25-06-17 16:31:38.383 INFO  c.netflix.discovery.DiscoveryClient -DiscoveryClient_WORKOUTSERVICE/LIN-5CG134BZMK.corp.capgemini.com:workoutservice:8083 - deregister  status: 200
+25-06-17 16:31:38.383 INFO  c.netflix.discovery.DiscoveryClient -Completed shut down of DiscoveryClient

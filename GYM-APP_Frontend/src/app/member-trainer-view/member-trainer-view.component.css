@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-image: url("../assets/ManagetrainerBG.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.trainer-view-container {
+  max-width: none;
+  margin: 40px;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  position: static;
+  text-align: center;
+  color: white;
+  padding-top: 60px;
+}
+
+.trainer-heading {
+  position: static;
+  top: auto;
+  left: auto;
+  transform: none;
+  width: 100%;
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #00e5ff;
+  letter-spacing: 1px;
+  margin-bottom: 32px;
+}
+
+.trainer-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.trainer-card {
+  width: 100%;
+  max-width: 500px;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: left;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid transparent;
+  backdrop-filter: blur(6px);
+  margin: 0 auto;
+  font-size: 1.25rem;
+}
+
+.trainer-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  border-color: #00bcd4;
+}
+
+.trainer-title {
+  color: #00e5ff;
+  font-weight: bold;
+  margin-bottom: 18px;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.trainer-email,
+.trainer-specialization,
+.trainer-experience {
+  color: #ffffff;
+  margin: 10px 0;
+  font-size: 1.15rem;
+}
+
+.no-trainer-msg {
+  color: #ff4d4d;
+  font-style: italic;
+  font-size: 1.2rem;
+  margin-top: 40px;
+}
+
+.active-status {
+  color: #00ff00;
+  font-weight: bold;
+}
+
+.expired-status {
+  color: #ff4d4d;
+  font-weight: bold;
+}

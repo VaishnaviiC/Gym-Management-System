@@ -1,0 +1,122 @@
+<div class="signup-container">
+  <h2 class="text-center mb-4">Register Now</h2>
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <!-- Username -->
+  <div class="form-group row">
+    <label for="userName" class="col-sm-4 col-form-label">Username</label>
+    <div class="col-sm-8">
+      <input type="text" id="userName" formControlName="username" class="form-control" placeholder="Enter your username">
+      <div *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid" style="color: #dc3545; font-weight: normal; font-size: 1rem;">
+        <div *ngIf="registerForm.get('username')?.errors?.['required']">Username is required.</div>
+        <div *ngIf="registerForm.get('username')?.errors?.['pattern']">Username must contain only uppercase or lowercase letters.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="form-group row">
+    <label for="email" class="col-sm-4 col-form-label">Email</label>
+    <div class="col-sm-8">
+      <input type="email" id="email" formControlName="email" class="form-control" placeholder="Enter your email">
+      <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" style="color: #dc3545; font-weight: normal; font-size: 1rem;">
+        <div *ngIf="registerForm.get('email')?.errors?.['required']">Email is required.</div>
+        <div *ngIf="registerForm.get('email')?.errors?.['email']">Invalid email format.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="form-group row">
+    <label for="password" class="col-sm-4 col-form-label">Password</label>
+    <div class="col-sm-8">
+      <input type="password" id="password" formControlName="password" class="form-control" placeholder="Enter your password">
+      <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" style="color: #dc3545; font-weight: normal; font-size: 1rem;">
+        <div *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</div>
+        <div *ngIf="registerForm.get('password')?.errors?.['minlength']">Password must be at least 10 characters.</div>
+        <div *ngIf="registerForm.get('password')?.errors?.['passwordComplexity']">
+          Password must have at least 1 uppercase, 2 lowercase, 2 special characters, and 2 numbers.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Password -->
+  <div class="form-group row">
+    <label for="confirmPassword" class="col-sm-4 col-form-label">Confirm Password</label>
+    <div class="col-sm-8">
+      <input type="password" id="confirmPassword" formControlName="confirmPassword" class="form-control" placeholder="Confirm your password">
+      <div *ngIf="registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched" style="color: #dc3545; font-weight: normal; font-size: 1rem;">
+        Passwords do not match.
+      </div>
+    </div>
+  </div>
+
+  <!-- Gender -->
+  <div class="form-group row">
+    <label for="gender" class="col-sm-4 col-form-label">Gender</label>
+    <div class="col-sm-8">
+      <select id="gender" formControlName="gender" class="form-control">
+        <option value="">Select Gender</option>
+        <option value="MALE">Male</option>
+        <option value="FEMALE">Female</option>
+        <option value="OTHER">Other</option>
+      </select>
+      <div *ngIf="registerForm.get('gender')?.touched && registerForm.get('gender')?.invalid" style="color: #dc3545; font-weight: normal; font-size: 1rem;">
+        Gender is required.
+      </div>
+    </div>
+  </div>
+
+  <!-- Age -->
+  <div class="form-group row">
+    <label for="age" class="col-sm-4 col-form-label">Age</label>
+    <div class="col-sm-8">
+      <input type="number" id="age" formControlName="age" class="form-control" placeholder="Enter your age" >
+      <div *ngIf="registerForm.get('age')?.touched && registerForm.get('age')?.invalid" style="color: #dc3545; font-weight: normal; font-size: 1rem;">
+        <div *ngIf="registerForm.get('age')?.errors?.['required']">Age is required.</div>
+        <div *ngIf="registerForm.get('age')?.errors?.['min']">Minimum age is 18.</div>
+        <div *ngIf="registerForm.get('age')?.errors?.['max']">Maximum age is 100.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone Number -->
+  <div class="form-group row">
+    <label for="phoneNumber" class="col-sm-4 col-form-label">Phone Number</label>
+    <div class="col-sm-8">
+      <input type="text" id="phoneNumber" formControlName="phoneNumber" class="form-control" placeholder="Enter your phone number">
+      <div *ngIf="registerForm.get('phoneNumber')?.touched && registerForm.get('phoneNumber')?.invalid" style="color: #dc3545; font-weight: normal; font-size: 1rem;">
+        <div *ngIf="registerForm.get('phoneNumber')?.errors?.['required']">Phone number is required.</div>
+        <div *ngIf="registerForm.get('phoneNumber')?.errors?.['pattern']">Phone number must be 10 digits and start with 6, 7, 8, or 9.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role -->
+  <div class="form-group row">
+    <label for="role" class="col-sm-4 col-form-label">Role</label>
+    <div class="col-sm-8">
+      <select id="role" formControlName="role" class="form-control">
+        <option value="">Select Role</option>
+        <option value="MEMBER">MEMBER</option>
+        <option value="TRAINER">TRAINER</option>
+      </select>
+      <div *ngIf="registerForm.get('role')?.touched && registerForm.get('role')?.invalid" style="color: #dc3545; font-weight: normal; font-size: 1rem;">
+        Role is required.
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="form-group">
+    <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+      <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+      {{ isSubmitting ? 'Registering...' : 'Register' }}
+    </button>
+  </div>
+  <div class="register">
+            
+            <a routerLink="/login">I Already have an account.. </a>
+  </div>
+</form>
+</div>

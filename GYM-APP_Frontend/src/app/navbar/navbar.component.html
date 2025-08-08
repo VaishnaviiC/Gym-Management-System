@@ -1,0 +1,138 @@
+           
+           
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym Management System</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+
+    <link href="navbar.component.css" rel="stylesheet">
+</head>
+<body>
+  <div class="back">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand mx-auto">
+          <img src="GymLogo.jpg" style="width: 60px; height: 60px; border-radius: 50%; margin-right: 20px;" alt="Gym Logo" />
+        </a>
+
+        <!-- Navbar items -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ml-auto">
+            <!-- Admin-only links -->
+            <li class="nav-item" *ngIf="isLoggedIn && role === 'ADMIN'">
+              <a class="nav-link" routerLink="/admin-dashboard" routerLinkActive="active"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a>
+            </li>
+            <li class="nav-item" *ngIf="isLoggedIn && role === 'ADMIN'">
+              <a class="nav-link" routerLink="/add-trainer" routerLinkActive="active"><i class="fa-solid fa-user-plus"></i> ADD TRAINER</a>
+            </li>
+            <li class="nav-item" *ngIf="isLoggedIn && role === 'ADMIN'">
+              <a class="nav-link" routerLink="/trainer" routerLinkActive="active"><i class="fa-solid fa-users"></i> MANAGE TRAINERS</a>
+            </li>
+            
+
+            <li class="nav-item" *ngIf="isLoggedIn && role === 'ADMIN'">
+              <a class="nav-link" routerLink="/packages" routerLinkActive="active"><i class="fa-solid fa-screwdriver-wrench"></i> MANAGE PACKAGES</a>
+            </li>
+
+
+             <!-- Member-only links -->
+            <li class="nav-item" *ngIf="isLoggedIn && role === 'MEMBER'">
+              <a class="nav-link" routerLink="/" routerLinkActive="active"><i class="fa-solid fa-user-shield"></i> MEMBER Dashboard</a>
+            </li>
+            <li class="nav-item" *ngIf="isLoggedIn && role === 'MEMBER'">
+              <a class="nav-link" routerLink="/member-trainers" routerLinkActive="active"><i class="fa-solid fa-dumbbell me-2 text-warning"></i> TRAINERS</a>
+            </li>
+            <li class="nav-item" *ngIf="isLoggedIn && role === 'MEMBER'">
+              <a class="nav-link" routerLink="/member-packages" routerLinkActive="active"><i class="fa-solid fa-boxes-stacked"></i> ALL PACKAGES</a>
+            </li>
+
+            <!-- Trainer-only links -->
+
+            <li class="nav-item" *ngIf="isLoggedIn && role === 'TRAINER'">
+              <a class="nav-link" routerLink="/trainer-dashboard" routerLinkActive="active"><i class="fa-solid fa-user-shield"></i> TRAINER DASHBOARD</a>
+            </li>
+
+            <li class="nav-item" *ngIf="isLoggedIn && role === 'TRAINER'">
+              <a class="nav-link" routerLink="/members-under-trainer" routerLinkActive="active"><i class="fa-solid fa-users"></i> ALL MEMBERS</a>
+            </li>
+            <!-- BMI Calculator, About Us, Contact: only before login -->
+            <li class="nav-item" *ngIf="!isLoggedIn">
+              <a class="nav-link" routerLink="/bmi-calculator" routerLinkActive="active">
+                <i class="fa-solid fa-weight-scale"></i> BMI Calculator
+              </a>
+            </li>
+            <li class="nav-item" *ngIf="!isLoggedIn">
+              <a class="nav-link" href="#" (click)="showAboutUs($event)">
+                <i class="fas fa-info-circle"></i> About Us
+              </a>
+            </li>
+            <li class="nav-item" *ngIf="!isLoggedIn">
+              <a class="nav-link" href="#" (click)="showContact($event)">
+                <i class="fas fa-envelope"></i> Contact
+              </a>
+            </li>
+
+            <!-- Profile Dropdown: show only when logged in -->
+            <li class="dropdown" *ngIf="isLoggedIn" [class.open]="dropdownOpen()">
+              <a href="#" (click)="toggleDropdown($event)">
+                <i class="fas fa-user"></i> Profile ▼
+              </a>
+              <ul class="dropdown-content" *ngIf="dropdownOpen()">
+                <!-- Always show Edit Profile -->
+                <li>
+                  <a routerLink="/editprofile">
+                    <i class="fas fa-user-edit"></i> Edit Profile
+                  </a>
+                </li>
+
+
+                <!-- Show only for MEMBER -->
+                <ng-container *ngIf="role === 'MEMBER'">
+                  <li>
+                    <a routerLink="/membership-view">
+                      <i class="fas fa-id-card"></i> Membership
+                    </a>
+                  </li>
+                  <li>
+                    <a routerLink="/trainerview">
+                      <i class="fas fa-dumbbell"></i> Trainer
+                    </a>
+                  </li>
+                  <li>
+                    <a routerLink="/workout-view">
+                      <i class="fas fa-running"></i> Workout Plan
+                    </a>
+                  </li>
+                </ng-container>
+                <!-- Logout for all roles -->
+                <li>
+                  <a (click)="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                  </a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Toggler -->
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</body>
+</html>

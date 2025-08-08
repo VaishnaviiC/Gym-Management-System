@@ -1,0 +1,173 @@
+<div class="container workout-container my-5">
+  <h2 class="text-center mb-4">Workout Plan</h2>
+
+  <form *ngIf="!hasWorkout" (ngSubmit)="createWorkout()" #workoutForm="ngForm" autocomplete="off" novalidate>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="primaryGoal" class="form-label">Primary Goal</label>
+        <input type="text" id="primaryGoal" class="form-control" [(ngModel)]="workout.primaryGoal" name="primaryGoal" required #primaryGoal="ngModel" placeholder="e.g. Fat Loss, Muscle Gain">
+        <div *ngIf="primaryGoal.invalid && primaryGoal.touched" class="text-danger">Primary goal is required.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="targetWeight" class="form-label">Target Weight (kg)</label>
+        <input type="number" id="targetWeight" class="form-control" [(ngModel)]="workout.targetWeight" name="targetWeight" required min="1" #targetWeight="ngModel" placeholder="e.g. 75.5">
+        <div *ngIf="targetWeight.invalid && targetWeight.touched" class="text-danger">Target weight is required and must be greater than 0.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="workoutFrequency" class="form-label">Workout Frequency</label>
+        <select id="workoutFrequency" class="form-select" [(ngModel)]="workout.workoutFrequency" name="workoutFrequency" required (change)="generateWorkoutDays()" #workoutFrequency="ngModel">
+          <option *ngFor="let day of [1,2,3,4,5,6]" [value]="day + ' days/week'">{{ day }} days/week</option>
+        </select>
+        <div *ngIf="workoutFrequency.invalid && workoutFrequency.touched" class="text-danger">Workout frequency is required.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="durationPerSession" class="form-label">Duration Per Session</label>
+        <input type="text" class="form-control" [(ngModel)]="workout.durationPerSession" name="durationPerSession" required
+          pattern="^[a-zA-Z0-9 ]+$" #durationPerSession="ngModel" placeholder="e.g. 1 hour 15 mins">
+        <div *ngIf="durationPerSession.invalid && durationPerSession.touched" class="text-danger">
+          Only letters, numbers, and spaces allowed.
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="startDate" class="form-label">Start Date</label>
+        <input type="date" id="startDate" class="form-control" [(ngModel)]="workout.startDate" name="startDate" required [min]="tomorrow" #startDate="ngModel">
+        <div *ngIf="startDate.invalid && startDate.touched" class="text-danger">Start date is required.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="endDate" class="form-label">End Date</label>
+        <input type="date" id="endDate" class="form-control" [(ngModel)]="workout.endDate" name="endDate" required [min]="getMinEndDate()" [disabled]="!workout.startDate" #endDate="ngModel">
+        <div *ngIf="endDate.invalid && endDate.touched" class="text-danger">End date is required and must be after the start date.</div>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Exercise Routine</label>
+        <div *ngFor="let day of workoutDays">
+          <label>{{ day }}</label>
+          <input type="text" class="form-control mb-2" [(ngModel)]="workout.exerciseRoutine[day]" [name]="'exercise_' + day" required #exercise="ngModel" placeholder="e.g. Chest, Back, HIIT">
+          <div *ngIf="exercise.invalid && exercise.touched" class="text-danger">Exercise routine for {{ day }} is required.</div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Meal Plan</label>
+        <div *ngFor="let day of workoutDays">
+          <label>{{ day }}</label>
+          <textarea class="form-control mb-2" rows="2" [(ngModel)]="workout.mealPlan[day]" [name]="'meal_' + day" required #meal="ngModel" placeholder="e.g. Breakfast: Oats, Lunch: Chicken, Dinner: Fish"></textarea>
+          <div *ngIf="meal.invalid && meal.touched" class="text-danger">Meal plan for {{ day }} is required.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-grid mt-4">
+      <button type="submit" class="btn btn-primary btn-lg" [disabled]="workoutForm.invalid">Add Workout</button>
+    </div>
+
+  </form>
+  
+  <form *ngIf="hasWorkout && isEditing" (ngSubmit)="updateWorkout()" #updateForm="ngForm" autocomplete="off" novalidate>
+
+  
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="primaryGoal" class="form-label">Primary Goal</label>
+        <input type="text" id="primaryGoal" class="form-control" [(ngModel)]="workout.primaryGoal" name="primaryGoal" required #primaryGoal="ngModel" placeholder="e.g. Fat Loss, Muscle Gain">
+        <div *ngIf="primaryGoal.invalid && primaryGoal.touched" class="text-danger">Primary goal is required.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="targetWeight" class="form-label">Target Weight (kg)</label>
+        <input type="number" id="targetWeight" class="form-control" [(ngModel)]="workout.targetWeight" name="targetWeight" required min="1" #targetWeight="ngModel" placeholder="e.g. 75.5">
+        <div *ngIf="targetWeight.invalid && targetWeight.touched" class="text-danger">Target weight is required and must be greater than 0.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="workoutFrequency" class="form-label">Workout Frequency</label>
+        <select id="workoutFrequency" class="form-select" [(ngModel)]="workout.workoutFrequency" name="workoutFrequency" required (change)="generateWorkoutDays()" #workoutFrequency="ngModel">
+          <option *ngFor="let day of [1,2,3,4,5,6]" [value]="day + ' days/week'">{{ day }} days/week</option>
+        </select>
+        <div *ngIf="workoutFrequency.invalid && workoutFrequency.touched" class="text-danger">Workout frequency is required.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="durationPerSession" class="form-label">Duration Per Session</label>
+        <input type="text" class="form-control" [(ngModel)]="workout.durationPerSession" name="durationPerSession" required
+          pattern="^[a-zA-Z0-9 ]+$" #durationPerSession="ngModel" placeholder="e.g. 1 hour 15 mins">
+        <div *ngIf="durationPerSession.invalid && durationPerSession.touched" class="text-danger">
+          Only letters, numbers, and spaces allowed.
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="startDate" class="form-label">Start Date</label>
+        <input type="date" id="startDate" class="form-control" [(ngModel)]="workout.startDate" name="startDate" required [min]="tomorrow" #startDate="ngModel">
+        <div *ngIf="startDate.invalid && startDate.touched" class="text-danger">Start date is required.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="endDate" class="form-label">End Date</label>
+        <input type="date" id="endDate" class="form-control" [(ngModel)]="workout.endDate" name="endDate" required [min]="getMinEndDate()" [disabled]="!workout.startDate" #endDate="ngModel">
+        <div *ngIf="endDate.invalid && endDate.touched" class="text-danger">End date is required and must be after the start date.</div>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Exercise Routine</label>
+        <div *ngFor="let day of workoutDays">
+          <label>{{ day }}</label>
+          <input type="text" class="form-control mb-2" [(ngModel)]="workout.exerciseRoutine[day]" [name]="'exercise_' + day" required #exercise="ngModel" placeholder="e.g. Chest, Back, HIIT">
+          <div *ngIf="exercise.invalid && exercise.touched" class="text-danger">Exercise routine for {{ day }} is required.</div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Meal Plan</label>
+        <div *ngFor="let day of workoutDays">
+          <label>{{ day }}</label>
+          <textarea class="form-control mb-2" rows="2" [(ngModel)]="workout.mealPlan[day]" [name]="'meal_' + day" required #meal="ngModel" placeholder="e.g. Breakfast: Oats, Lunch: Chicken, Dinner: Fish"></textarea>
+          <div *ngIf="meal.invalid && meal.touched" class="text-danger">Meal plan for {{ day }} is required.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-grid mt-4">
+      <button type="submit" class="btn btn-warning btn-lg" [disabled]="updateForm.invalid">Save Changes</button>
+      <button type="button" class="btn btn-secondary btn-lg mt-2" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+
+
+ <div *ngIf="hasWorkout && !isEditing && !isLoading">
+  <div class="card p-4 shadow-sm">
+    <h5>Workout Details</h5>
+    <p><strong>Goal:</strong> {{ workout.primaryGoal }}</p>
+    <p><strong>Target Weight:</strong> {{ workout.targetWeight }} kg</p>
+    <p><strong>Frequency:</strong> {{ workout.workoutFrequency }}</p>
+    <p><strong>Duration:</strong> {{ workout.durationPerSession }}</p>
+    <p><strong>Start:</strong> {{ workout.startDate }} | <strong>End:</strong> {{ workout.endDate }}</p>
+
+    <div>
+      <strong>Routine:</strong>
+      <ul>
+        <li *ngFor="let day of workoutDays">{{ day }}: {{ workout.exerciseRoutine[day] }}</li>
+      </ul>
+    </div>
+
+    <div>
+      <strong>Meal Plan:</strong>
+      <ul>
+        <li *ngFor="let day of workoutDays">{{ day }}: {{ workout.mealPlan[day] }}</li>
+      </ul>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-warning" (click)="editWorkout()">Edit Workout</button>
+      <button class="btn btn-danger" (click)="deleteWorkout()">Delete Workout</button>
+      <button class="btn btn-secondary" (click)="cancel()">Cancel</button>
+    </div>
+  </div>
+</div>
+</div>

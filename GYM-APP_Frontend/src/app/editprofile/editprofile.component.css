@@ -1,0 +1,70 @@
+/* Global body padding to accommodate fixed navbar */
+body {
+  padding-top: 80px; /* Adjust this value based on your navbar height */
+  margin: 200px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #121212; /* Optional: dark background for contrast */
+}
+
+/* Edit Profile Container */
+.edit-profile-container {
+  max-width: 400px;
+  margin: 140px auto;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  padding: 32px 24px 24px 24px;
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+/* Labels */
+.edit-profile-container label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #00e5ff;
+  letter-spacing: 0.5px;
+}
+
+/* Input Fields */
+.edit-profile-container .form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 4px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+/* Input Focus */
+.edit-profile-container .form-control:focus {
+  border-color: #00e5ff;
+  outline: none;
+  background: rgba(255,255,255,0.18);
+}
+
+/* Submit Button */
+.edit-profile-container .btn-primary {
+  width: 100%;
+  margin-top: 24px;
+  background: #00bcd4;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: background 0.2s;
+  color: #fff;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Button Hover */
+.edit-profile-container .btn-primary:hover {
+  background: #0097a7;
+}

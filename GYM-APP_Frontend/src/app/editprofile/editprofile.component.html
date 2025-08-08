@@ -1,0 +1,17 @@
+<div class="edit-profile-container" *ngIf="profileForm && userData">
+  <form [formGroup]="profileForm" (ngSubmit)="onSave()">
+    
+    
+
+    <label>Email:</label>
+    <input formControlName="email" type="email" class="form-control" />
+
+    <label>Phone Number:</label>
+    <input formControlName="phoneNumber" type="text" class="form-control" />
+
+    <label>Age:</label>
+    <input formControlName="age" type="number" class="form-control" />
+
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
+  </form>
+</div>

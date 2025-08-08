@@ -1,0 +1,99 @@
+body {
+  padding-top: 100px; 
+}
+
+.workout-container {
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  margin-top: 20px; 
+}
+
+.workout-container h2 {
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;
+  color: #333;
+}
+
+.workout-container .form-label {
+  font-weight: bold;
+  color: #555;
+}
+
+.workout-container .form-control,
+.workout-container .form-select {
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.workout-container .form-control:focus,
+.workout-container .form-select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.workout-container .text-danger {
+  font-size: 14px;
+  color: #e74c3c;
+}
+
+.workout-container .btn-primary,
+.workout-container .btn-warning,
+.workout-container .btn-secondary,
+.workout-container .btn-danger {
+  border: none;
+  padding: 15px;
+  font-size: 18px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.workout-container .btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.workout-container .btn-warning:hover {
+  background-color: #e0a800;
+}
+
+.workout-container .btn-secondary:hover {
+  background-color: #6c757d;
+}
+
+.workout-container .btn-danger:hover {
+  background-color: #c82333;
+}
+
+.workout-container .card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.workout-container .card h5 {
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;
+  color: #333;
+}
+
+.workout-container .card p {
+  font-size: 16px;
+  color: #555;
+}
+
+.workout-container .card ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.workout-container .card ul li {
+  font-size: 16px;
+  color: #555;
+}
+
+.workout-container .card .btn {
+  margin-right: 10px;
+}

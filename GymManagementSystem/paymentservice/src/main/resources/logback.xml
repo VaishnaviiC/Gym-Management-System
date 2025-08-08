@@ -1,0 +1,33 @@
+<configuration>
+	<appender name="myConsoleAppender"
+		class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>
+				%d{yy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} -%msg%n
+			</pattern>
+		</encoder>
+
+	</appender>
+
+	<appender name="GMS"
+		class="ch.qos.logback.core.FileAppender">
+		<file>log/Payment.log</file>
+
+		<append>true</append>
+		<encoder>
+			<pattern>
+				%d{yy-MM-dd HH:mm:ss.SSS} %-5level %logger{36} -%msg%n
+			</pattern>
+		</encoder>
+
+	</appender>
+	<logger name="com.paymentservice.service.PaymentService" level="INFO">
+		<appender-ref ref="GMS" />
+	</logger>
+	
+
+	<root level="INFO">
+		<appender-ref ref="myConsoleAppender" />
+	</root>
+
+</configuration>

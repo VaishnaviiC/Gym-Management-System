@@ -1,0 +1,25 @@
+<div class="package-container">
+    <div class="package-card" *ngFor="let pkg of packages">
+    <h3 class="package-title">{{ pkg.name }}</h3>
+    <p class="package-price">₹ {{ pkg.price }}</p>
+    <p class="package-durationInDays">Number of days: {{ pkg.durationInDays }}</p>
+    <button class="delete-btn" (click)="deletePackage(pkg.packageId)">Delete</button>
+    <button class="update-btn" (click)="editPackage(pkg)">Update</button>
+    </div>
+     
+    <div class="package-card add-card" (click)="openAddForm()">
+    <h2>+</h2>
+    <p>Add New Package</p>
+    </div>
+    </div>
+     
+    <div class="form-container" *ngIf="showForm">
+    <h3>{{ isEditing ? 'Update Package' : 'Add Package' }}</h3>
+    <form [formGroup]="packageForm" (ngSubmit)="savePackage()">
+    <input formControlName="name" placeholder="Package Name" required />
+    <input formControlName="price" type="number" placeholder="Price" required />
+    <input formControlName="durationInDays" type="number" placeholder="Duration (Days)" required />
+    <button type="submit">{{ isEditing ? 'Update' : 'Add' }}</button>
+    <button type="button" (click)="cancelForm()">Cancel</button>
+    </form>
+    </div>

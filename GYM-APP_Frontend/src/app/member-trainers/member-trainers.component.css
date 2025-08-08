@@ -1,0 +1,28 @@
+.trainer-card {
+  border-radius: 12px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  background: #fff;
+}
+.trainer-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(44, 62, 80, 0.13);
+}
+.card-title {
+  font-weight: 600;
+  color: #2c3e50;
+}
+.card-text strong {
+  color: #1c7ed6;
+}
+
+ .container{
+    margin-top: 120px; /* Adjust based on navbar height */
+ } 
+
+.row {
+    margin-top: 90px;
+
+}
+.text-center {
+    margin-top: 100px;
+}

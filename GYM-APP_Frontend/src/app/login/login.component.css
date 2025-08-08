@@ -1,0 +1,160 @@
+
+/* General body styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff7e5f, #feb47b); /* Gradient from pink to orange */
+    /* Add a fallback color in case gradients aren't supported */
+    background-color: hsl(12, 100%, 69%); 
+}
+
+/* Centering the container */
+.container {
+    background-size: cover;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    height: 100vh; /* Full viewport height */
+    max-width: 100%;
+    padding-left: 5vw;
+    padding-top: 16vh;
+    box-sizing: border-box;
+}
+
+/* Form styling */
+form {
+    background: rgba(255, 255, 255, 0.35); /* More transparent glass effect */
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 30px 24px;
+    width: 100%;
+    max-width: 400px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+form:hover {
+    transform: scale(1.03) rotateY(4deg);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.45);
+}
+
+/* Heading styling */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #f9f8f7;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(255,126,95,0.15);
+}
+
+/* Input box styling */
+.input-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px 30px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.input-box i {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+/* Error message styling */
+.text-danger {
+    color: rgb(6, 5, 5) !important;
+    font-size: 16px !important;
+    
+    letter-spacing: 0.5px;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    text-shadow: 0 1px 6px rgba(255,26,26,0.15);
+}
+
+/* Remember me styling */
+.remember {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.remember label {
+    font-size: 14px;
+    color: #ff7e5f;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.remember a {
+    color:red; /* Bootstrap primary color */
+    text-decoration: none;
+}
+
+.remember a:hover {
+    text-decoration: underline;
+}
+
+/* Button styling */
+.btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff; /* Bootstrap primary color */
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #0056b3; /* Darker shade of the primary color */
+}
+
+/* Register link styling */
+
+.register {
+    text-align: center;
+}
+
+label {
+    color: #ff7e5f;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+.register p {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+.register a {
+    color: #f9faf4;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    transition: color 0.3s;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
